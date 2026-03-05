@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apology for My Love 💗</title>
+<style>
+  body{
+    margin:0;
+    font-family:'Arial', sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #ffe0b2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:black;
+  }
+
+  .container{
+    text-align:center;
+    background: rgba(255,255,255,0.1);
+    padding:50px 30px;
+    border-radius:30px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    max-width:500px;
+  }
+
+  h1{
+    font-size:26px;
+    margin-bottom:30px;
+  }
+
+  button{
+    padding:12px 25px;
+    font-size:16px;
+    margin:10px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+  }
+
+  .yes{
+    background:#ff4d88;
+    color:white;
+  }
+
+  .no{
+    background:white;
+    color:black;
+  }
+
+  #final{
+    display:none;
+    text-align:center;
+    padding:20px;
+    max-width:500px;
+  }
+
+  .fade{
+    opacity:0;
+    animation:fadeIn 1s forwards;
+    margin-bottom:15px;
+    font-size:18px;
+  }
+
+  @keyframes fadeIn{
+    to {opacity:1;}
+  }
+
+  .heart{
+    position:absolute;
+    font-size:24px;
+    animation:float 6s linear infinite;
+  }
+
+  @keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+  }
+
+  #images{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+    gap:15px;
+  }
+
+  #images img{
+    width:120px;
+    height:120px;
+    border-radius:15px;
+    object-fit:cover;
+    opacity:0;
+    animation:fadeIn 1s forwards;
+  }
+
+  #gif-container img{
+    width:250px;
+    height:250px;
+    margin-top:20px;
+    border-radius:15px;
+    opacity:0;
+    animation:fadeIn 1s forwards;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container" id="game">
+  <h1 id="text">I'm sorry, my love. Please forgive me?</h1>
+
+  <div id="gif-container">
+    <img id="scene-gif" src="gif1.gif?rand=1">
+  </div>
+
+  <div id="buttons">
+    <button class="yes" onclick="nextScene(true)">Yes 💗</button>
+    <button class="no" onclick="nextScene()">No 😒</button>
+  </div>
+</div>
+
+<div id="final">
+  <h1 class="fade" style="animation-delay:0s;">Hi Babi 🥺💗</h1>
+  <p class="fade" style="animation-delay:0.5s;">
+   I know sawa ka na and u don't probably believe me anymore whenever I say sorry, but still, I wanna say it. I still have no idea kung paano manuyo at maglambing.
+  </p>
+  <p class="fade" style="animation-delay:1s;">
+   Pero believe me babi when I say that I love you so much.
+  </p>
+  <p class="fade" style="animation-delay:1.5s;">
+    I'll do better babi. I'll be more understanding. I'll learn more on how to handle ur mood and also mine so that hindi kita nasasabayan sa inis. 
+  </p>
+  <p class="fade" style="animation-delay:2s;">
+    I know you think na I act like a kid, but I'm willing to improve myself for you babi because I love you so much my beautiful girl. 💗
+  </p>
+
+  <audio id="bgmusic" autoplay loop>
+    <source src="love-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="images">
+    <img src="pic1.jpg" class="fade-img" style="animation-delay:3s;">
+    <img src="pic2.jpg" class="fade-img" style="animation-delay:5s;">
+    <img src="pic3.jpg" class="fade-img" style="animation-delay:7s;">
+    <img src="pic4.jpg" class="fade-img" style="animation-delay:9s;">
+    <img src="pic5.jpg" class="fade-img" style="animation-delay:11s;">
+  </div>
+</div>
+
+<script>
+let scene = 0;
+
+function nextScene(isYes=false){
+  const text = document.getElementById("text");
+  const buttons = document.getElementById("buttons");
+  const gif = document.getElementById("scene-gif");
+
+  // Yes shortcut → kahit saan, diretso sa final message
+  if(isYes){
+    finalMessage();
+    return;
+  }
+
+  scene++;
+
+  if(scene===1){
+    text.innerText = "Please??";
+    gif.src = "gif2.gif?rand=" + new Date().getTime();
+    buttons.innerHTML = `
+      <button class="yes" onclick="nextScene(true)">Yes 💗</button>
+      <button class="no" onclick="nextScene()">No 😒</button>`;
+  } else if(scene===2){
+    text.innerText = "I miss u na… di mo ba ko miss?";
+    gif.src = "gif3.gif?rand=" + new Date().getTime();
+    buttons.innerHTML = `
+      <button class="yes" onclick="nextScene(true)">Yes 🥺</button>
+      <button class="no" onclick="nextScene()">No 😒</button>`;
+  } else if(scene===3){
+    text.innerText = "Ahh di mo ko miss  🥺. Pwede bang manuyo nlng ako??";
+    gif.src = "gif4.gif?rand=" + new Date().getTime();
+    buttons.innerHTML = `
+      <button class="yes" style="padding:32px 52px;font-size:30px;" onclick="finalMessage()">Yes 💗</button>
+      <button class="no" style="padding:4px 10px;font-size:10px;" onclick="finalMessage()">No 😒</button>`;
+  }
+}
+
+function finalMessage(){
+  document.getElementById("game").style.display="none";
+  document.getElementById("final").style.display="block";
+  setInterval(createHeart,300);
+
+  const music = document.getElementById("bgmusic");
+  music.currentTime = 0; // start sa 0
+  music.volume = 0.2;
+  music.play();
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove()},6000);
+}
+</script>
+
+</body>
+</html>
